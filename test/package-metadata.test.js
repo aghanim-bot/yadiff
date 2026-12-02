@@ -32,3 +32,10 @@ test('Git installs receive a safe, reproducible @pierre/diffs dependency', () =>
 test('package remains private', () => {
   assert.equal(packageJson.private, true);
 });
+
+test('package requires Node 22.12.0 or newer', () => {
+  const expectedNodeRange = '>=22.12.0';
+
+  assert.equal(packageJson.engines.node, expectedNodeRange);
+  assert.equal(packageLock.packages[''].engines.node, expectedNodeRange);
+});
